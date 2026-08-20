@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章列表</title>
+<style>
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    max-width:760px;margin:40px auto;padding:0 16px;
+    background:#fff;color:#1f2329;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1{font-size:20px;font-weight:600;margin-bottom:20px;}
+  ul{list-style:none;padding:0;margin:0;}
+  li{padding:14px 0;border-bottom:1px solid #f0f0f0;}
+  li:last-child{border-bottom:none;}
+  a{color:#1f2329;text-decoration:none;font-size:16px;}
+  a:hover{color:#07c160;}
+  .date{color:#999;font-size:13px;margin-top:4px;}
+</style>
+</head>
+<body>
+<h1>文章列表</h1>
+<ul id="list"></ul>
+
+<script>
+/* 往此数组追加文章即可，页面自动按发表时间倒序排列
+   字段：title 标题，date 发表日期(YYYY-MM-DD)，url 文章链接 */
+const ARTICLES = [
+  {
+    title: "换一种方式看世界：不要把时间交给算法",
+    date: "2026-03-23",
+    url: "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgSwt-XFlGQCGh-JfbUlRHz9wtJ5JcvJTWylqXa8Fplpd9Zpwk1PpnTMnOcVLj9QSdW9MrupZ-A0qkLk1O_X4Wg645HT_d35JKFrCGmKOnFbwXYaOLMa4KqgXJrc-nF91s8t2xWz1wJ6hxnOAqztKsw3U_zYZSVZo8i4ms3MMCDq1HXMIsFAVJnQ2OS55bJ95sNf424bMvlM-zR2clhPNaEuXm0CtGSSkZQQ..&type=2&query=%E8%A1%8C%E8%B5%B0%E6%B1%9F%E6%B9%969527&token=6B9B043A39657064BEB9E6CEE1065A46BF6347416A86B170"
+  },
+  {
+    title: "Claude Code 的物理效果炸裂",
+    date: "2026-03-10",
+    url: "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgSwt-XFlGQCGhfc3lywZnGgQtJ5JcvJTWylqXa8Fplpd9Zpwk1PpnTMnOcVLj9QSdW9MrupZ-A0qkLk1O_X4Wg645HT_d35JKFusQbv092qsdPHY00M3ZKWn6HGCvGK8866B7QcyxEqsQyMCBMyIEDR6WlD8GjhjBEI-vGgPTVxV6xur4tfA_mAVyVYWsUpMmOMaufBStD6ArqHZpmFhQr7CrCDCayYmfpA..&type=2&query=%E8%A1%8C%E8%B5%B0%E6%B1%9F%E6%B9%969527&token=6B98F2E4FBA2D0B8D6D18FA6B9B13A7ED788551C6A86B10C"
+  },
+  {
+    title: "转：香八拉 20 条路线技术分析",
+    date: "2021-04-16",
+    url: "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgSwt-XFlGQCGhfc3lywZnGgQtJ5JcvJTWylqXa8Fplpd9Zpwk1PpnTMnOcVLj9QSdW9MrupZ-A0qkLk1O_X4Wg645HT_d35JKFlFV9T1OCcAMVW1GEWZsfDy0jXgJllKY5hgQnvhvnCFPO1v5_RAzOOd0EhoIdyOztxGJRhSmvDL9W7UuMEQbaTkKfTofnpsczqMa752kpHna5o6Wb1ia7VACn9lOoZLP2Q..&type=2&query=%E8%A1%8C%E8%B5%B0%E6%B1%9F%E6%B9%969527&token=6B98F2E4FBA2D0B8D6D18FA6B9B13A7ED788551C6A86B10C"
+  }
+];
+
+ARTICLES.sort((a,b)=> b.date.localeCompare(a.date));
+const ul = document.getElementById("list");
+ARTICLES.forEach(a=>{
+  const li = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = a.url; link.target = "_blank"; link.rel = "noopener";
+  link.textContent = a.title;
+  const d = document.createElement("div");
+  d.className = "date"; d.textContent = a.date;
+  li.appendChild(link); li.appendChild(d);
+  ul.appendChild(li);
+});
+</script>
+</body>
+</html>
