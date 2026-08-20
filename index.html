@@ -5,58 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>文章列表</title>
 <style>
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-    max-width:760px;margin:40px auto;padding:0 16px;
-    background:#fff;color:#1f2329;line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1{font-size:20px;font-weight:600;margin-bottom:20px;}
-  ul{list-style:none;padding:0;margin:0;}
-  li{padding:14px 0;border-bottom:1px solid #f0f0f0;}
-  li:last-child{border-bottom:none;}
-  a{color:#1f2329;text-decoration:none;font-size:16px;}
-  a:hover{color:#07c160;}
-  .date{color:#999;font-size:13px;margin-top:4px;}
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  .sub { color: #999; font-size: 13px; margin-bottom: 28px; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { padding: 14px 0; border-bottom: 1px solid #f0f0f0; }
+  li:last-child { border-bottom: none; }
+  .idx { color: #bbb; font-size: 13px; margin-right: 10px; }
+  a { color: #1a73e8; text-decoration: none; font-size: 16px; line-height: 1.5; }
+  a:hover { text-decoration: underline; }
+  .date { color: #999; font-size: 13px; margin-top: 4px; }
 </style>
 </head>
 <body>
 <h1>文章列表</h1>
-<ul id="list"></ul>
-
-<script>
-/* 往此数组追加文章即可，页面自动按发表时间倒序排列
-   字段：title 标题，date 发表日期(YYYY-MM-DD)，url 文章链接 */
-const ARTICLES = [
-  {
-    title: "换一种方式看世界：不要把时间交给算法",
-    date: "2026-03-23",
-    url: "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgSwt-XFlGQCGh-JfbUlRHz9wtJ5JcvJTWylqXa8Fplpd9Zpwk1PpnTMnOcVLj9QSdW9MrupZ-A0qkLk1O_X4Wg645HT_d35JKFrCGmKOnFbwXYaOLMa4KqgXJrc-nF91s8t2xWz1wJ6hxnOAqztKsw3U_zYZSVZo8i4ms3MMCDq1HXMIsFAVJnQ2OS55bJ95sNf424bMvlM-zR2clhPNaEuXm0CtGSSkZQQ..&type=2&query=%E8%A1%8C%E8%B5%B0%E6%B1%9F%E6%B9%969527&token=6B9B043A39657064BEB9E6CEE1065A46BF6347416A86B170"
-  },
-  {
-    title: "Claude Code 的物理效果炸裂",
-    date: "2026-03-10",
-    url: "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgSwt-XFlGQCGhfc3lywZnGgQtJ5JcvJTWylqXa8Fplpd9Zpwk1PpnTMnOcVLj9QSdW9MrupZ-A0qkLk1O_X4Wg645HT_d35JKFusQbv092qsdPHY00M3ZKWn6HGCvGK8866B7QcyxEqsQyMCBMyIEDR6WlD8GjhjBEI-vGgPTVxV6xur4tfA_mAVyVYWsUpMmOMaufBStD6ArqHZpmFhQr7CrCDCayYmfpA..&type=2&query=%E8%A1%8C%E8%B5%B0%E6%B1%9F%E6%B9%969527&token=6B98F2E4FBA2D0B8D6D18FA6B9B13A7ED788551C6A86B10C"
-  },
-  {
-    title: "转：香八拉 20 条路线技术分析",
-    date: "2021-04-16",
-    url: "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgSwt-XFlGQCGhfc3lywZnGgQtJ5JcvJTWylqXa8Fplpd9Zpwk1PpnTMnOcVLj9QSdW9MrupZ-A0qkLk1O_X4Wg645HT_d35JKFlFV9T1OCcAMVW1GEWZsfDy0jXgJllKY5hgQnvhvnCFPO1v5_RAzOOd0EhoIdyOztxGJRhSmvDL9W7UuMEQbaTkKfTofnpsczqMa752kpHna5o6Wb1ia7VACn9lOoZLP2Q..&type=2&query=%E8%A1%8C%E8%B5%B0%E6%B1%9F%E6%B9%969527&token=6B98F2E4FBA2D0B8D6D18FA6B9B13A7ED788551C6A86B10C"
-  }
-];
-
-ARTICLES.sort((a,b)=> b.date.localeCompare(a.date));
-const ul = document.getElementById("list");
-ARTICLES.forEach(a=>{
-  const li = document.createElement("li");
-  const link = document.createElement("a");
-  link.href = a.url; link.target = "_blank"; link.rel = "noopener";
-  link.textContent = a.title;
-  const d = document.createElement("div");
-  d.className = "date"; d.textContent = a.date;
-  li.appendChild(link); li.appendChild(d);
-  ul.appendChild(li);
-});
-</script>
+<div class="sub">共 18 篇 · 按发布时间倒序</div>
+<ol>
+  <li><span class="idx">1</span><a href="https://mp.weixin.qq.com/s/SAFE769fCkX9uWm_Yngf1Q">AI的乌云，正在逼近数学的边界</a><div class="date">2026-06-21</div></li>
+  <li><span class="idx">2</span><a href="https://mp.weixin.qq.com/s/udTh54iMgulIEARB_O4hVw">一个亡国皇族的三百年翻盘：冯太后、冼夫人与高力士，原来是一家人</a><div class="date">2026-06-13</div></li>
+  <li><span class="idx">3</span><a href="https://mp.weixin.qq.com/s/2BGAfbD24BJjcYVOKdjAqw">AI 对人类文明最大的价值，将是理解</a><div class="date">2026-05-30</div></li>
+  <li><span class="idx">4</span><a href="https://mp.weixin.qq.com/s/0aGDeXvGkCsHtBzRTeZ_8Q">2026程序员分流图：代码正在退出舞台中央</a><div class="date">2026-05-23</div></li>
+  <li><span class="idx">5</span><a href="https://mp.weixin.qq.com/s/xia6PprbzVyRWhLFNfK-Og">GPT Image 2.0 的审美革命：AI 开始像"创意总监"一样思考</a><div class="date">2026-05-16</div></li>
+  <li><span class="idx">6</span><a href="https://mp.weixin.qq.com/s/YfFLjoXxkQo89tbDrbZSjA">涌现到底是什么？</a><div class="date">2026-05-12</div></li>
+  <li><span class="idx">7</span><a href="https://mp.weixin.qq.com/s/EPL2BL6ljkg5IMD4G17inA">苏轼：把贬谪之路活成了美食之旅</a><div class="date">2026-05-06</div></li>
+  <li><span class="idx">8</span><a href="https://mp.weixin.qq.com/s/wEBVlmIWqtRjCZtJK74fhw">如果你生活在宋朝，大概率会感谢苏轼</a><div class="date">2026-04-30</div></li>
+  <li><span class="idx">9</span><a href="https://mp.weixin.qq.com/s/AdxGqr-A0Uh6m-BTN-sq9g">ChatGPT Image 2.0：AI文生图的分水岭</a><div class="date">2026-04-29</div></li>
+  <li><span class="idx">10</span><a href="https://mp.weixin.qq.com/s/uWyCjWw2HT5CcPdmSl9cmA">辛弃疾：五十骑闯营与万古稼轩愁</a><div class="date">2026-04-26</div></li>
+  <li><span class="idx">11</span><a href="https://mp.weixin.qq.com/s/iYgvCuCOYoBVAhZdheySAw">Amanda Askell：Anthropic的"驻场哲学家"</a><div class="date">2026-04-25</div></li>
+  <li><span class="idx">12</span><a href="https://mp.weixin.qq.com/s/9FGKZRqytd4jnpLkDz9dLQ">ChatGPT Images 2.0：去梦想、去探索，将脑海中的创意变为现实</a><div class="date">2026-04-23</div></li>
+  <li><span class="idx">13</span><a href="https://mp.weixin.qq.com/s/5ElzBl6hR8QPsv-9_KiHnQ">AI Agent 是如何悄悄接管你我生活的？</a><div class="date">2026-04-22</div></li>
+  <li><span class="idx">14</span><a href="https://mp.weixin.qq.com/s/ZFzVZK5LApq-p1DTuVc-hQ">九百年前那个喝酒写词的少女，后来怎么样了</a><div class="date">2026-04-19</div></li>
+  <li><span class="idx">15</span><a href="https://mp.weixin.qq.com/s/vfVLaNhH1N-TqRiEb9dtRg">Anthropic这家公司啊，太有意思了</a><div class="date">2026-04-15</div></li>
+  <li><span class="idx">16</span><a href="https://mp.weixin.qq.com/s/G86c292tHGEN9o26R0EsVA">2026-04-06｜将府公园随便走了一圈</a><div class="date">2026-04-09</div></li>
+  <li><span class="idx">17</span><a href="https://mp.weixin.qq.com/s/gdckrH-funy5_psPCJU5hQ">换一种方式看世界：不要把时间交给算法</a><div class="date">2026-03-23</div></li>
+  <li><span class="idx">18</span><a href="https://mp.weixin.qq.com/s/4bySFEd5X_WEnesgpIJmbQ">在春分这天，走一段带着故事的山路</a><div class="date">2026-03-21</div></li>
+</ol>
 </body>
 </html>
